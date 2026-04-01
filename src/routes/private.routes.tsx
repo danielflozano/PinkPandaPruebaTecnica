@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 
 import PrivateLayout from '@/components/layouts/private-layout'
-import { AuthGuard } from '@/guards/auth'
+import AuthGuard from '@/guards/auth'
 import DashboardPage from '@/pages/dashboard/dashboard-page'
 
 const privateRoutes: RouteObject[] = [

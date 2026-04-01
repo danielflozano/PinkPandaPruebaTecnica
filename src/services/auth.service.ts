@@ -2,7 +2,7 @@ import type { UseMutationResult, UseQueryResult } from '@tanstack/react-query'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
 import apiClient from '@/lib/api-client'
-import { useAuthStore } from '@/store/authStore'
+import useAuthStore from '@/store/authStore'
 import type {
   AuthUser,
   LoginRequest,

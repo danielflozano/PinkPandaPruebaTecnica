@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { logout } from '@/services/auth.service'
-import { useAuthStore } from '@/store/authStore'
+import useAuthStore from '@/store/authStore'
 
 interface Props {
   children?: React.ReactNode

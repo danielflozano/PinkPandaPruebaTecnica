@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 
 import AuthLayout from '@/components/layouts/auth-layout'
-import { NoAuthGuard } from '@/guards/no-auth'
+import NoAuthGuard from '@/guards/no-auth'
 import LoginPage from '@/pages/auth/login-page'
 import NotFoundPage from '@/pages/not-found-page'
 
