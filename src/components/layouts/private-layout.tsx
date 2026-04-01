@@ -1,13 +1,19 @@
 import { HiOutlineLogout, HiOutlineUser } from 'react-icons/hi'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
+import { logout } from '@/services/auth.service'
+import { useAuthStore } from '@/store/authStore'
 
-const PrivateLayout = () => {
+interface Props {
+  children?: React.ReactNode
+}
+const PrivateLayout = ({ children }: Props) => {
+  const { user } = useAuthStore()
   const navigate = useNavigate()
 
   const handleLogout = () => {
-    localStorage.removeItem('access_token')
+    logout()
     void navigate('/auth')
   }
 
@@ -18,8 +24,12 @@ const PrivateLayout = () => {
           <h1 className="text-foreground text-lg font-semibold">Mi Aplicación</h1>
           <div className="flex items-center gap-3">
             <div className="text-muted-foreground flex items-center gap-2 text-sm">
-              <HiOutlineUser className="h-4 w-4" />
-              <span>Usuario</span>
+              {user?.image ? (
+                <img src={user.image} alt={user.username} className="h-6 w-6 rounded-full" />
+              ) : (
+                <HiOutlineUser className="h-4 w-4" />
+              )}
+              <span>{user?.username}</span>
             </div>
             <Button variant="ghost" size="sm" onClick={handleLogout}>
               <HiOutlineLogout className="mr-1 h-4 w-4" />
@@ -28,9 +38,7 @@ const PrivateLayout = () => {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl p-4">
-        <Outlet />
-      </main>
+      <main className="mx-auto max-w-7xl p-4">{children}</main>
     </div>
   )
 }

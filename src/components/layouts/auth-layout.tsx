@@ -1,9 +1,10 @@
-import { Outlet } from 'react-router-dom'
-
-const AuthLayout = () => {
+interface Props {
+  children?: React.ReactNode
+}
+const AuthLayout = ({ children }: Props) => {
   return (
     <div className="bg-background flex min-h-screen items-center justify-center p-4">
-      <Outlet />
+      {children}
     </div>
   )
 }
